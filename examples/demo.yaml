@@ -1,0 +1,54 @@
+# Монтажная карта — пример
+# Все пути к файлам относительно директории media/
+
+project:
+  name: "Демо-ролик"
+  resolution: [1920, 1080]
+  fps: 30
+  output: "output/demo_final.mp4"
+
+# Глобальные настройки аудио (опционально)
+audio:
+  background: "music/bg.mp3"
+  volume: 0.3          # громкость фоновой музыки (0.0–1.0)
+  fade_out: 2          # затухание в конце (секунды)
+
+# Таймлайн — последовательность клипов
+timeline:
+
+  - clip: "intro.mp4"
+    in: "00:00:00"       # начало фрагмента в исходном файле
+    out: "00:00:05"      # конец фрагмента
+    transition:
+      type: fade_in
+      duration: 1
+
+  - clip: "interview.mp4"
+    in: "00:02:10"
+    out: "00:03:45"
+    speed: 1.0            # скорость (1.0 = нормальная, 2.0 = ускорение x2)
+    audio:
+      volume: 1.0
+    text:
+      content: "Иван Петров, директор"
+      font_size: 36
+      color: white
+      position: bottom    # top | center | bottom
+      start: 0            # секунда появления (относительно начала клипа)
+      duration: 4          # длительность показа текста
+
+  - clip: "broll.mp4"
+    in: "00:00:00"
+    out: "00:00:08"
+    audio:
+      mute: true          # убрать оригинальный звук
+    transition:
+      type: crossfade
+      duration: 1
+
+  - clip: "outro.mp4"
+    in: "00:00:00"
+    out: "00:00:03"
+    transition:
+      type: fade_out
+      duration: 1.5
